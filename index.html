@@ -1,10 +1,55 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مختبر التفاعلات الكيميائية</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الاحتراق التفاعلي</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(140deg,#102f29,#286653);font-family:Tahoma,Arial;color:#173b32}main{max-width:850px;margin:auto;background:#f8f5ed;border-radius:22px;padding:22px}h1{color:#123f35}.scene{height:280px;background:linear-gradient(#dcebe5,#b5d0c4);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:28px;position:relative;overflow:hidden}.glass{width:120px;height:155px;border:5px solid #54766b;border-top:0;border-radius:5px 5px 25px 25px;background:linear-gradient(to top,#76b8c2 38%,#ffffff88 38%);display:grid;place-items:center;font-size:24px;font-weight:bold}.plus{font-size:30px}.bench{position:absolute;bottom:25px;left:8%;right:8%;height:17px;background:#805b3c;border-radius:8px}button{margin:16px 7px 12px 0;padding:13px 20px;border:0;border-radius:12px;background:#123f35;color:white;font-size:16px;font-weight:bold}button.alt{background:#e5dac0;color:#173b32}#out{background:white;border-right:5px solid #d8b875;border-radius:12px;padding:15px;line-height:1.9;min-height:70px}.note{font-size:13px;color:#68766f}@media(max-width:480px){.glass{width:95px;height:135px}.scene{gap:13px;height:240px}}
-</style><main><h1>🧪 مختبر التفاعلات الكيميائية</h1><p>شاهدي نموذجاً رقمياً مبسطاً لاتحاد جسيمات افتراضية وتكوّن مادة جديدة.</p><div class="scene"><div class="glass" id="a">A₂</div><b class="plus">+</b><div class="glass" id="b">B₂</div><div class="bench"></div></div><button onclick="go()">ابدئي التفاعل</button><button class="alt" onclick="resetLab()">إعادة التجربة</button><div id="out">اضغطي «ابدئي التفاعل» لمشاهدة النتيجة والتفسير.</div><p class="note">تنبيه: A وB رمزان افتراضيان وليسا مواد كيميائية حقيقية. هذا نموذج تعليمي رمزي فقط.</p></main>
+*{box-sizing:border-box}body{margin:0;background:#102f29;color:#173b32;font-family:Tahoma,Arial,sans-serif;padding:16px;line-height:1.8}main{max-width:980px;margin:auto;background:#f8f5ed;border-radius:22px;padding:20px}h1,h2{color:#123f35}h1{font-size:clamp(23px,4vw,34px)}.sub{color:#53645c}.panel{background:white;border:1px solid #e5dfd1;border-radius:16px;padding:16px;margin:14px 0}.stage{min-height:270px;background:linear-gradient(135deg,#e7f0eb,#c8ded3);border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:space-evenly;gap:10px;flex-wrap:wrap}.group{text-align:center;min-width:120px}.molecule{display:flex;align-items:center;justify-content:center;gap:3px;min-height:74px;direction:ltr}.atom{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:white;font-weight:bold;font-size:13px;box-shadow:inset -4px -5px 8px #0003,0 2px 4px #0002}.c{background:#333}.h{background:#e2a52b;color:#332400}.o{background:#c84a43}.bond{width:13px;height:7px;background:#65746e;border-radius:5px}.plus,.arrow{font-size:28px;font-weight:bold;color:#527065}.equation{direction:ltr;text-align:center;font-size:clamp(19px,3vw,27px);font-weight:bold;letter-spacing:.5px;padding:14px;background:#f4efe3;border-radius:12px;overflow-wrap:anywhere}.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{border:0;border-radius:11px;padding:12px 17px;background:#123f35;color:white;font-size:16px;font-weight:bold;cursor:pointer}button.alt{background:#e4d8bd;color:#173b32}button:focus{outline:3px solid #d2ad68;outline-offset:2px}.status{min-height:60px;background:#fff;border-right:5px solid #d5b36e;border-radius:10px;padding:12px;margin-top:12px}.hidden{display:none}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.step{background:#f5f3ec;border-radius:12px;padding:12px}.step b{color:#174c3c}.tag{display:inline-block;background:#e3ecdf;border-radius:20px;padding:3px 10px;font-size:13px}.question{background:#f3eee2;border-radius:12px;padding:14px}.answer{display:block;margin:7px 0;text-align:right;width:100%;background:white;color:#173b32;border:1px solid #d8d1c3}.answer.correct{background:#dcebdd;border-color:#54835a}.answer.wrong{background:#f5dfd9;border-color:#b85c4c}.footer{font-size:12px;color:#65736b;margin-top:16px}@media(max-width:520px){body{padding:8px}main{padding:13px}.stage{min-height:230px}.atom{width:29px;height:29px;font-size:11px}.bond{width:9px}}
+</style>
+</head>
+<body><main>
+<h1>🧪 مختبر الاحتراق التفاعلي</h1>
+<p class="sub">محاكاة تعليمية توضّح احتراق الميثان، وإعادة ترتيب الذرات، وعلاقة التفاعل بالحياة اليومية.</p>
+<div class="panel">
+<span class="tag">التفاعل المدروس: الاحتراق الكامل للميثان</span>
+<h2>1. شاهدي الجزيئات</h2>
+<div class="stage" id="stage">
+<div class="group"><div class="molecule" id="methane"><span class="atom c">C</span><span class="bond"></span><span class="atom h">H</span><span class="atom h">H</span><span class="atom h">H</span><span class="atom h">H</span></div><b>ميثان CH₄</b><div>جزيء واحد</div></div>
+<div class="plus">+</div>
+<div class="group"><div class="molecule" id="oxygen"><span class="atom o">O</span><span class="bond"></span><span class="atom o">O</span><span class="atom o">O</span><span class="bond"></span><span class="atom o">O</span></div><b>أكسجين 2O₂</b><div>جزيئان</div></div>
+<div class="arrow">→</div>
+<div class="group"><div class="molecule" id="products"><span class="atom c">C</span><span class="bond"></span><span class="atom o">O</span><span class="atom o">O</span><span class="atom h">H</span><span class="atom h">H</span></div><b>النواتج</b><div>CO₂ + 2H₂O</div></div>
+</div>
+<div class="controls"><button id="start" onclick="runStep(1)">ابدئي التفاعل</button><button class="alt" onclick="runStep(2)">أثناء التفاعل</button><button class="alt" onclick="runStep(3)">عرض النواتج</button><button class="alt" onclick="resetLab()">إعادة من البداية</button></div>
+<div class="status" id="status" aria-live="polite">ابدئي بمشاهدة المواد المتفاعلة. اضغطي الأزرار لمتابعة مراحل التفاعل.</div>
+<div class="equation">CH₄ + 2O₂ → CO₂ + 2H₂O + energy</div>
+</div>
+<div class="panel"><h2>2. ماذا يحدث للذرات؟</h2><div class="steps">
+<div class="step"><b>قبل التفاعل</b><br>الميثان والأكسجين مواد متفاعلة، وذراتها مرتبة في جزيئات منفصلة.</div>
+<div class="step"><b>أثناء التفاعل</b><br>تُكسر روابط في المتفاعلات وتتكون روابط جديدة؛ الذرات نفسها يعاد ترتيبها.</div>
+<div class="step"><b>بعد التفاعل</b><br>يتكون ثاني أكسيد الكربون والماء، وتتحرر طاقة على شكل حرارة وضوء.</div>
+</div></div>
+<div class="panel"><h2>3. أين نرى الاحتراق في حياتنا؟</h2><div class="steps">
+<div class="step">🚗 <b>محركات بعض السيارات</b><br>تحوّل الطاقة الكيميائية في الوقود إلى طاقة تساعد على حركة السيارة.</div>
+<div class="step">🍲 <b>الطهي بالغاز</b><br>تُستخدم الحرارة الناتجة عن احتراق الغاز لتسخين الطعام.</div>
+<div class="step">⚡ <b>إنتاج الكهرباء</b><br>تستخدم بعض محطات الطاقة حرارة احتراق الوقود ضمن منظومة توليد الكهرباء.</div>
+</div></div>
+<div class="panel"><h2>4. اختبري فهمك</h2><div class="question"><b>ما دور الأكسجين في الاحتراق الكامل للميثان؟</b>
+<button class="answer" onclick="check(this,false)">أ. يعمل ناتجاً من نواتج التفاعل</button>
+<button class="answer" onclick="check(this,true)">ب. مادة متفاعلة تساعد على حدوث الاحتراق</button>
+<button class="answer" onclick="check(this,false)">ج. لا يشارك في التفاعل</button>
+<div id="feedback" class="status">اختاري إجابة لعرض التغذية الراجعة.</div></div></div>
+<p class="footer">ملاحظة علمية: هذه محاكاة رقمية مبسطة للاحتراق الكامل للميثان، وليست تعليمات لإجراء تجربة لهب حقيقية. يجب أن تتم أي عروض عملية للهب بإشراف مختص ووفق تعليمات السلامة.</p>
+</main>
 <script>
-function go(){for(const id of ['a','b']){let e=document.getElementById(id);e.textContent='AB';e.style.background='linear-gradient(to top,#a58bc9 55%,#ffffff88 55%)'}document.getElementById('out').innerHTML='<b>حدث التفاعل في النموذج!</b><br>اتحدت الجسيمات الافتراضية لتكوين مادة جديدة. المعادلة الرمزية: <b>A₂ + B₂ → 2AB</b>.<br>في التفاعلات الكيميائية يعاد ترتيب الذرات، مع بقاء عدد ذرات كل عنصر محفوظاً.'}
-function resetLab(){for(const id of ['a','b']){let e=document.getElementById(id);e.textContent=id==='a'?'A₂':'B₂';e.style.background='linear-gradient(to top,#76b8c2 38%,#ffffff88 38%)'}document.getElementById('out').textContent='أُعيدت التجربة. اضغطي «ابدئي التفاعل» لمشاهدتها.'}
-</script></html>
+const statusBox=document.getElementById('status');
+function runStep(n){
+const m=document.getElementById('methane'),o=document.getElementById('oxygen'),p=document.getElementById('products');
+if(n===1){m.style.opacity='1';o.style.opacity='1';p.style.opacity='.35';statusBox.textContent='قبل التفاعل: لدينا جزيء ميثان واحد وجزيئان من الأكسجين. لاحظي أن عدد ذرات الكربون والهيدروجين والأكسجين محفوظ.'}
+if(n===2){m.style.transform='translateX(-8px)';o.style.transform='translateX(8px)';p.style.opacity='.7';statusBox.textContent='أثناء التفاعل: يعاد ترتيب الذرات؛ تنكسر روابط قديمة وتتكون روابط جديدة. لا تختفي الذرات ولا تتحول إلى نوع آخر من الذرات.'}
+if(n===3){m.style.opacity='.25';o.style.opacity='.25';p.style.opacity='1';p.style.transform='scale(1.12)';statusBox.textContent='بعد التفاعل: تكوّن جزيء ثاني أكسيد الكربون وجزيئان من الماء، وتتحرر طاقة. هذه هي نواتج الاحتراق الكامل للميثان.'}
+}
+function resetLab(){['methane','oxygen','products'].forEach(id=>{const el=document.getElementById(id);el.style.opacity='1';el.style.transform='none'});document.getElementById('products').style.opacity='.55';statusBox.textContent='عادت المحاكاة إلى البداية. ابدئي بمشاهدة المواد المتفاعلة.';document.getElementById('feedback').textContent='اختاري إجابة لعرض التغذية الراجعة.';document.querySelectorAll('.answer').forEach(b=>b.classList.remove('correct','wrong'))}
+function check(btn,ok){document.querySelectorAll('.answer').forEach(b=>b.classList.remove('correct','wrong'));btn.classList.add(ok?'correct':'wrong');document.getElementById('feedback').textContent=ok?'إجابة صحيحة! الأكسجين مادة متفاعلة ضرورية للاحتراق الكامل.':'حاولي مرة أخرى: فكري في المواد الموجودة قبل حدوث التفاعل.'}
+</script></body></html>
